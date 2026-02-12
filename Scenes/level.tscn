@@ -17,4 +17,5 @@ tile_map_data = PackedByteArray("AAAAAAcAAAACAAkAAAAAAAYAAAACAAkAAAAAAAUAAAACAAk
 tile_set = ExtResource("2_oi3di")
 
 [node name="CharacterBody2D" parent="." instance=ExtResource("3_oi3di")]
-position = Vector2(53, 232)
+position = Vector2(144, 58)
+COYOTE_TIME = 0.1
