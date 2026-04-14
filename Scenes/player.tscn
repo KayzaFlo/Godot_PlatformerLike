@@ -1,4 +1,4 @@
-[gd_scene load_steps=53 format=3 uid="uid://du8sp7blr5oxq"]
+[gd_scene load_steps=56 format=3 uid="uid://du8sp7blr5oxq"]
 
 [ext_resource type="Texture2D" uid="uid://bw1jy0hutayn4" path="res://Assets/Main Characters/Mask Dude/Double Jump (32x32).png" id="1_1jxqw"]
 [ext_resource type="Script" uid="uid://8c8dwse16fji" path="res://Scripts/player_movement.gd" id="1_b26j0"]
@@ -9,6 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://h8e34r6y5c1l" path="res://Assets/Main Characters/Mask Dude/Jump (32x32).png" id="5_nvl01"]
 [ext_resource type="Texture2D" uid="uid://ek06st2jurh8" path="res://Assets/Main Characters/Mask Dude/Run (32x32).png" id="6_ivps1"]
 [ext_resource type="Texture2D" uid="uid://deytoa7vear3h" path="res://Assets/Main Characters/Mask Dude/Wall Jump (32x32).png" id="7_urp6f"]
+[ext_resource type="Script" uid="uid://d0e1618dgys3q" path="res://Scripts/fireball_launcher.gd" id="10_tx1dd"]
+[ext_resource type="Script" uid="uid://cv64psa7ar6ju" path="res://Scripts/trajectory_preview.gd" id="11_gymyn"]
+[ext_resource type="PackedScene" uid="uid://btp4x02w3r0mn" path="res://Scenes/fireball.tscn" id="11_pu2lt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bwjto"]
 atlas = ExtResource("1_1jxqw")
@@ -364,3 +367,17 @@ animation = &"idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -12)
 shape = SubResource("CapsuleShape2D_b4uyv")
+
+[node name="FireballLauncher" type="Node2D" parent="."]
+position = Vector2(0, -11)
+script = ExtResource("10_tx1dd")
+fireball_scene = ExtResource("11_pu2lt")
+
+[node name="Muzzle" type="Marker2D" parent="FireballLauncher"]
+
+[node name="TrajectoryPreview" type="Node2D" parent="FireballLauncher"]
+script = ExtResource("11_gymyn")
+
+[node name="Line2D" type="Line2D" parent="FireballLauncher/TrajectoryPreview"]
+
+[node name="HitMarker" type="Sprite2D" parent="FireballLauncher/TrajectoryPreview"]

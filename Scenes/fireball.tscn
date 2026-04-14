@@ -1,0 +1,75 @@
+[gd_scene load_steps=12 format=3 uid="uid://btp4x02w3r0mn"]
+
+[ext_resource type="Script" uid="uid://icewd0m2jndg" path="res://Scripts/fireball.gd" id="1_0mxqg"]
+[ext_resource type="Texture2D" uid="uid://m3h0ceefx8mp" path="res://Assets/Other/Dust Particle.png" id="1_xi7wk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0mxqg"]
+radius = 6.0827627
+
+[sub_resource type="Gradient" id="Gradient_ne4qj"]
+colors = PackedColorArray(1, 0.4, 0, 1, 0.1, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hcgvv"]
+gradient = SubResource("Gradient_ne4qj")
+
+[sub_resource type="Curve" id="Curve_cpagb"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_h3yyx"]
+curve = SubResource("Curve_cpagb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jsbbf"]
+particle_flag_disable_z = true
+spread = 25.0
+initial_velocity_min = 20.0
+initial_velocity_max = 60.0
+angular_velocity_min = -180.00002
+angular_velocity_max = 179.99998
+damping_min = 40.0
+damping_max = 40.0
+scale_min = 1.5999999
+scale_max = 2.6
+scale_curve = SubResource("CurveTexture_h3yyx")
+color_ramp = SubResource("GradientTexture1D_hcgvv")
+
+[sub_resource type="Gradient" id="Gradient_rgrri"]
+colors = PackedColorArray(1, 0.93333334, 0.53333336, 1, 1, 0.13333333, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rwcvb"]
+gradient = SubResource("Gradient_rgrri")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_311e2"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 10.0
+initial_velocity_max = 30.0
+scale_min = 2.0
+scale_max = 4.0
+color_ramp = SubResource("GradientTexture1D_rwcvb")
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_0mxqg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_0mxqg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.89000547, 0.31823626, 0.15376201, 1)
+texture = ExtResource("1_xi7wk")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+amount = 32
+lifetime = 0.6
+randomness = 0.3
+trail_sections = 32
+process_material = SubResource("ParticleProcessMaterial_jsbbf")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="."]
+amount = 20
+lifetime = 0.2
+explosiveness = 0.2
+randomness = 0.5
+process_material = SubResource("ParticleProcessMaterial_311e2")
